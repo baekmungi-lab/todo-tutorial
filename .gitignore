@@ -1,4 +1,5 @@
-# .claude/ 안의 개인 설정(launch.json 등)은 빼고, 팀과 공유할 skills만 포함
+# .claude/ 안의 개인 설정(launch.json 등)은 빼고, 팀과 공유할 skills와 agents만 포함
 .claude/*
 !.claude/skills/
+!.claude/agents/
 node_modules/
