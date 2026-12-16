@@ -66,8 +66,8 @@ h1 {
   cursor: text;
 }
 
+/* 취소선은 TodoApp.jsx에서 inline style로 적용 (테스트에서 확인 가능하도록) */
 .todo-item.completed .text {
-  text-decoration: line-through;
   color: #999;
 }
 
