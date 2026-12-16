@@ -1,0 +1,3 @@
+# bun dev 서버(bun index.html)에서 Tailwind CSS를 처리
+[serve.static]
+plugins = ["bun-plugin-tailwind"]

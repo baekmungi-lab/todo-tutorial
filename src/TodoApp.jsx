@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
 const STORAGE_KEY = "todos";
 
@@ -65,34 +66,35 @@ export default function TodoApp() {
         onChange={(e) => setText(e.target.value)}
         onKeyDown={handleNewKeyDown}
       />
-      <div className="filters" role="group" aria-label="필터">
-        {FILTERS.map((f) => (
-          <button
-            key={f.key}
-            type="button"
-            className={"filter" + (filter === f.key ? " selected" : "")}
-            aria-pressed={filter === f.key}
-            onClick={() => setFilter(f.key)}
-          >
-            {f.label}
-          </button>
-        ))}
-      </div>
-      {visibleTodos.length > 0 ? (
-        <ul className="todo-list">
-          {visibleTodos.map((todo) => (
-            <TodoItem
-              key={todo.id}
-              todo={todo}
-              onToggle={() => toggle(todo.id)}
-              onDelete={() => remove(todo.id)}
-              onRename={(value) => rename(todo.id, value)}
-            />
+      {/* 필터: shadcn Tabs. 선택된 탭의 패널(TabsContent)만 그려집니다 */}
+      <Tabs value={filter} onValueChange={(value) => setFilter(value)} className="mt-3">
+        <TabsList aria-label="필터">
+          {FILTERS.map((f) => (
+            <TabsTrigger key={f.key} value={f.key}>
+              {f.label}
+            </TabsTrigger>
           ))}
-        </ul>
-      ) : (
-        <p className="empty">할 일이 없습니다.</p>
-      )}
+        </TabsList>
+        {FILTERS.map((f) => (
+          <TabsContent key={f.key} value={f.key}>
+            {visibleTodos.length > 0 ? (
+              <ul className="todo-list">
+                {visibleTodos.map((todo) => (
+                  <TodoItem
+                    key={todo.id}
+                    todo={todo}
+                    onToggle={() => toggle(todo.id)}
+                    onDelete={() => remove(todo.id)}
+                    onRename={(value) => rename(todo.id, value)}
+                  />
+                ))}
+              </ul>
+            ) : (
+              <p className="empty">할 일이 없습니다.</p>
+            )}
+          </TabsContent>
+        ))}
+      </Tabs>
     </main>
   );
 }
