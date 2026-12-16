@@ -3,3 +3,5 @@
 !.claude/skills/
 !.claude/agents/
 node_modules/
+# 빌드 결과물 (bun run build로 다시 만들 수 있음)
+dist/

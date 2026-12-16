@@ -4,6 +4,7 @@
   "type": "module",
   "scripts": {
     "dev": "bun --port 3000 index.html",
+    "build": "bun run build.js",
     "test": "vitest run"
   },
   "dependencies": {
