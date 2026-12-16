@@ -1,0 +1,7 @@
+{
+  "name": "todo-tutorial",
+  "private": true,
+  "scripts": {
+    "dev": "bun --port 3000 index.html"
+  }
+}
