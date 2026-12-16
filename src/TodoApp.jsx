@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
 const STORAGE_KEY = "todos";
@@ -50,6 +51,9 @@ export default function TodoApp() {
 
   const remove = (id) => setTodos((prev) => prev.filter((t) => t.id !== id));
 
+  const hasCompleted = todos.some((t) => t.completed);
+  const clearCompleted = () => setTodos((prev) => prev.filter((t) => !t.completed));
+
   const rename = (id, value) =>
     setTodos((prev) => prev.map((t) => (t.id === id ? { ...t, text: value } : t)));
 
@@ -95,6 +99,12 @@ export default function TodoApp() {
           </TabsContent>
         ))}
       </Tabs>
+      {/* 어느 탭에서든 완료한 항목을 한 번에 지움. 완료한 항목이 없으면 비활성화 */}
+      <div className="mt-3 flex justify-end">
+        <Button variant="outline" size="sm" disabled={!hasCompleted} onClick={clearCompleted}>
+          완료한 항목 지우기
+        </Button>
+      </div>
     </main>
   );
 }
