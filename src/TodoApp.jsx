@@ -59,7 +59,7 @@ export default function TodoApp() {
 
   return (
     <main className="app">
-      <h1>내 할 일</h1>
+      <h1>오늘의 할 일</h1>
       <input
         className="new-todo"
         type="text"
@@ -72,7 +72,7 @@ export default function TodoApp() {
       />
       {/* 필터: shadcn Tabs. 선택된 탭의 패널(TabsContent)만 그려집니다 */}
       <Tabs value={filter} onValueChange={(value) => setFilter(value)} className="mt-3">
-        <TabsList aria-label="필터">
+        <TabsList aria-label="필터" className="w-full">
           {FILTERS.map((f) => (
             <TabsTrigger key={f.key} value={f.key}>
               {f.label}
@@ -105,6 +105,9 @@ export default function TodoApp() {
           완료한 항목 지우기
         </Button>
       </div>
+      <a className="guide-link" href="#/guide">
+        사용법 안내
+      </a>
     </main>
   );
 }

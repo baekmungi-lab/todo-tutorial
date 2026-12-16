@@ -96,3 +96,33 @@ h1 {
   color: #999;
   text-align: center;
 }
+
+/* 사용법 안내 페이지 */
+.guide-lead {
+  margin: 0 0 8px;
+  color: #666;
+}
+
+.guide-section h2 {
+  margin: 20px 0 6px;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.guide-section ul {
+  margin: 0;
+  padding-left: 20px;
+  line-height: 1.7;
+  list-style: disc;
+}
+
+.guide-link {
+  display: inline-block;
+  margin-top: 20px;
+  color: #4f7cff;
+  font-size: 14px;
+}
+
+.guide-link:hover {
+  text-decoration: underline;
+}
