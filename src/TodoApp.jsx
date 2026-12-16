@@ -59,7 +59,7 @@ export default function TodoApp() {
 
   return (
     <main className="app">
-      <h1>Todo</h1>
+      <h1>내 할 일</h1>
       <input
         className="new-todo"
         type="text"
