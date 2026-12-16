@@ -2,6 +2,12 @@ import { useEffect, useRef, useState } from "react";
 
 const STORAGE_KEY = "todos";
 
+const FILTERS = [
+  { key: "all", label: "전체", match: () => true },
+  { key: "active", label: "진행중", match: (t) => !t.completed },
+  { key: "completed", label: "완료", match: (t) => t.completed },
+];
+
 // 요구사항 5: localStorage에 저장해 새로고침 후에도 유지 (서버 저장 없음)
 function loadTodos() {
   try {
@@ -15,6 +21,9 @@ function loadTodos() {
 export default function TodoApp() {
   const [todos, setTodos] = useState(loadTodos);
   const [text, setText] = useState("");
+  const [filter, setFilter] = useState("all");
+
+  const visibleTodos = todos.filter(FILTERS.find((f) => f.key === filter).match);
 
   useEffect(() => {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(todos));
@@ -30,6 +39,7 @@ export default function TodoApp() {
       ...prev,
     ]);
     setText("");
+    setFilter("all"); // 새 항목이 바로 보이도록 '전체'로 전환
   };
 
   const toggle = (id) =>
@@ -55,9 +65,22 @@ export default function TodoApp() {
         onChange={(e) => setText(e.target.value)}
         onKeyDown={handleNewKeyDown}
       />
-      {todos.length > 0 ? (
+      <div className="filters" role="group" aria-label="필터">
+        {FILTERS.map((f) => (
+          <button
+            key={f.key}
+            type="button"
+            className={"filter" + (filter === f.key ? " selected" : "")}
+            aria-pressed={filter === f.key}
+            onClick={() => setFilter(f.key)}
+          >
+            {f.label}
+          </button>
+        ))}
+      </div>
+      {visibleTodos.length > 0 ? (
         <ul className="todo-list">
-          {todos.map((todo) => (
+          {visibleTodos.map((todo) => (
             <TodoItem
               key={todo.id}
               todo={todo}
